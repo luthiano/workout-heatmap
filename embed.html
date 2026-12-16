@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Heatmap Embed</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { padding: 6px; }
+  </style>
+</head>
+<body>
+  <workout-heatmap id="widget"></workout-heatmap>
+  <script type="module">
+    import './workout-heatmap.js';
+    const params = new URLSearchParams(window.location.search);
+    const widget = document.getElementById('widget');
+    const safeUrl = (raw) => {
+      if (!raw) return './demo-data.json';
+      try {
+        const u = new URL(raw, window.location.href);
+        if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+      } catch {}
+      return './demo-data.json';
+    };
+    const allowedAttrs = {
+      lang: params.get('lang'),
+      theme: params.get('theme'),
+      palette: params.get('palette'),
+      year: params.get('year'),
+      sport: params.get('sport'),
+      metric: params.get('metric'),
+      'show-totals': params.get('totals'),
+      'show-controls': params.get('controls'),
+      title: params.get('title')
+    };
+    Object.entries(allowedAttrs).forEach(([k, v]) => {
+      if (v !== null && v !== '') widget.setAttribute(k, v);
+    });
+    widget.setAttribute('src', safeUrl(params.get('src')));
+    const notifyHeight = () => {
+      if (window.parent && window.parent !== window) {
+        const height = Math.ceil(document.documentElement.scrollHeight);
+        window.parent.postMessage({ type: 'workout-heatmap-resize', height }, '*');
+      }
+    };
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(notifyHeight).observe(document.body);
+    window.addEventListener('load', notifyHeight);
+  </script>
+</body>
+</html>
