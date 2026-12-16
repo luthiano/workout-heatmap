@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Heatmap — Widget de consistência de treinos inspirado no GitHub</title>
+  <meta name="description" content="Widget open-source (Web Component e iframe) inspirado no calendário de contribuições do GitHub para exibir sua consistência de treinos com privacidade, zero backend e suporte a fit2cal e Strava." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent" data-i18n="skip">Pular para o conteúdo principal</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>
+          <span class="brand-title">workout-heatmap</span>
+          <span class="brand-sub" data-i18n="brandSub">Calendário de consistência de treinos · MIT · Zero backend</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="btn btn-sm" href="https://luthiano.com" rel="noopener">← luthiano.com</a>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang-btn="pt-BR" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="themeToggle">☾ Escuro</button>
+        <a class="btn btn-sm btn-primary" href="https://github.com/luthiano/workout-heatmap" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="container">
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Mostre sua consistência de treinos como no GitHub</h1>
+      <p data-i18n="heroLead">
+        Um Web Component estático e leve para incorporar seu histórico anual de treinos no seu site pessoal, blog ou Notion.
+        Sem servidor, sem GPS público, alimentado por um único arquivo <code>workouts.json</code> via <strong>fit2cal</strong> (Google Drive/Calendar), <strong>Strava Action</strong> ou CSV local.
+      </p>
+      <div class="pill-row">
+        <span class="pill" data-i18n="pill1">Zero backend</span>
+        <span class="pill" data-i18n="pill2">Web Component + iframe + SVG</span>
+        <span class="pill" data-i18n="pill3">Privacidade por arquitetura (zero GPS/FC)</span>
+        <span class="pill" data-i18n="pill4">Integração nativa com fit2cal</span>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Demonstração interativa">
+      <workout-heatmap
+        id="demoWidget"
+        src="./demo-data.json"
+        palette="teal"
+        metric="minutes"
+        show-totals="true"
+        show-controls="true"
+      ></workout-heatmap>
+    </section>
+
+    <section class="section card">
+      <h2 data-i18n="cfgTitle">Configurador e código de incorporação</h2>
+      <p class="card-lead" data-i18n="cfgLead">
+        Ajuste as opções abaixo para testar o widget ao vivo e copie o snippet pronto para o seu site.
+      </p>
+
+      <div class="config-grid">
+        <label class="field">
+          <span data-i18n="cfgSrc">URL do workouts.json (Gist ou Pages)</span>
+          <input type="url" id="cfgSrc" value="./demo-data.json" placeholder="https://gist.githubusercontent.com/..." />
+        </label>
+
+        <label class="field">
+          <span data-i18n="cfgPalette">Paleta de cores</span>
+          <select id="cfgPalette">
+            <option value="teal">Teal (luthiano.com)</option>
+            <option value="green">GitHub Green</option>
+            <option value="orange">Athletic Orange</option>
+            <option value="blue">Ocean Blue</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="cfgMetric">Intensidade por</span>
+          <select id="cfgMetric">
+            <option value="minutes" data-i18n="optMinutes">Minutos ativos (padrão)</option>
+            <option value="km" data-i18n="optKm">Distância (km)</option>
+            <option value="count" data-i18n="optCount">Quantidade de treinos</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="cfgTheme">Tema do widget</span>
+          <select id="cfgTheme">
+            <option value="auto" data-i18n="optAuto">Automático</option>
+            <option value="light" data-i18n="optLight">Claro</option>
+            <option value="dark" data-i18n="optDark">Escuro</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="checkbox-row">
+        <label>
+          <input type="checkbox" id="cfgTotals" checked />
+          <span data-i18n="cfgShowTotals">Exibir totais anuais (dias ativos, horas, km, sequência)</span>
+        </label>
+        <label>
+          <input type="checkbox" id="cfgControls" checked />
+          <span data-i18n="cfgShowControls">Exibir seletores de período, modalidade e botão de totais</span>
+        </label>
+      </div>
+
+      <div class="code-tabs" role="tablist">
+        <button type="button" class="btn btn-sm btn-primary" id="tabWebComp" role="tab" aria-selected="true">Web Component</button>
+        <button type="button" class="btn btn-sm" id="tabIframe" role="tab" aria-selected="false">iframe (Notion / Blogs)</button>
+      </div>
+
+      <pre class="code-box"><code id="embedSnippet"></code></pre>
+
+      <div class="code-actions">
+        <button type="button" class="btn btn-sm btn-primary" id="btnCopySnippet" data-i18n="btnCopy">Copiar código</button>
+        <span class="status-note" id="copyStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <article class="card">
+        <h2 data-i18n="csvTitle">Testar com seu próprio CSV (100% local)</h2>
+        <p class="card-lead" data-i18n="csvLead">
+          Carregue um arquivo <code>activities.csv</code> exportado do Strava para gerar seu <code>workouts.json</code> anônimo direto no navegador e pré-visualizar acima.
+        </p>
+        <div class="drop-local">
+          <input type="file" id="csvInput" accept=".csv,text/csv" hidden />
+          <button type="button" class="btn btn-primary" id="btnPickCsv" data-i18n="btnPickCsv">Escolher activities.csv</button>
+          <button type="button" class="btn" id="btnDownloadJson" hidden data-i18n="btnDownloadJson">Baixar workouts.json</button>
+          <button type="button" class="btn btn-sm" id="btnResetDemo" hidden data-i18n="btnResetDemo">Voltar ao exemplo</button>
+        </div>
+        <p class="status-note" id="csvStatus" aria-live="polite" style="margin-top:10px;"></p>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="adaptTitle">Como atualizar automaticamente</h2>
+        <p class="card-lead" data-i18n="adaptLead">
+          O widget lê qualquer URL pública com o schema <code>workouts.json</code> v1 (apenas data, minutos, km e modalidade):
+        </p>
+        <ul style="margin:0; padding-left:18px; color:var(--ink-soft); font-size:14px;">
+          <li data-i18n-html="adaptFit2cal"><strong>Via fit2cal (Google Drive / Calendar):</strong> rode <code>extras/ExportHeatmapGist.gs</code> no Apps Script para atualizar seu GitHub Gist 1x/dia filtrando apenas treinos marcados pelo <code>fit2cal</code>.</li>
+          <li data-i18n-html="adaptStrava"><strong>Via Strava (GitHub Action):</strong> use o template em <code>adapters/strava-github-action/</code> no seu próprio repositório com cron diário.</li>
+          <li data-i18n-html="adaptSvg"><strong>Para README do GitHub:</strong> gere um <code>heatmap.svg</code> estático com <code>adapters/svg-badge/generate-svg.mjs</code>.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerNote">workout-heatmap · Projeto pessoal open-source (MIT) de Luthiano Vasconcelos, sem vínculo institucional com o TRE-CE.</span>
+      <nav class="footer-links">
+        <a href="https://luthiano.com/free-fit-viewer/" rel="noopener">Free FIT Viewer</a>
+        <a href="https://github.com/luthiano/fit2cal" target="_blank" rel="noopener">fit2cal</a>
+        <a href="https://github.com/luthiano/workout-heatmap" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- VLibras loaded on demand only when PT-BR is active -->
+
+  <script type="module">
+    import { parseStravaCsvToHeatmapJson } from './workout-heatmap.js';
+
+    const DICT = {
+      'pt-BR': {
+        skip: 'Pular para o conteúdo principal',
+        brandSub: 'Calendário de consistência de treinos · MIT · Zero backend',
+        heroTitle: 'Mostre sua consistência de treinos como no GitHub',
+        heroLead: 'Um Web Component estático e leve para incorporar seu histórico anual de treinos no seu site pessoal, blog ou Notion. Sem servidor, sem GPS público, alimentado por um único arquivo workouts.json via fit2cal (Google Drive/Calendar), Strava Action ou CSV local.',
+        pill1: 'Zero backend',
+        pill2: 'Web Component + iframe + SVG',
+        pill3: 'Privacidade por arquitetura (zero GPS/FC)',
+        pill4: 'Integração nativa com fit2cal',
+        cfgTitle: 'Configurador e código de incorporação',
+        cfgLead: 'Ajuste as opções abaixo para testar o widget ao vivo e copie o snippet pronto para o seu site.',
+        cfgSrc: 'URL do workouts.json (Gist ou Pages)',
+        cfgPalette: 'Paleta de cores',
+        cfgMetric: 'Intensidade por',
+        optMinutes: 'Minutos ativos (padrão)',
+        optKm: 'Distância (km)',
+        optCount: 'Quantidade de treinos',
+        cfgTheme: 'Tema do widget',
+        optAuto: 'Automático',
+        optLight: 'Claro',
+        optDark: 'Escuro',
+        cfgShowTotals: 'Exibir totais anuais (dias ativos, horas, km, sequência)',
+        cfgShowControls: 'Exibir seletores de período, modalidade e botão de totais',
+        btnCopy: 'Copiar código',
+        copied: 'Código copiado!',
+        csvTitle: 'Testar com seu próprio CSV (100% local)',
+        csvLead: 'Carregue um arquivo activities.csv exportado do Strava para gerar seu workouts.json anônimo direto no navegador e pré-visualizar acima.',
+        btnPickCsv: 'Escolher activities.csv',
+        btnDownloadJson: 'Baixar workouts.json',
+        btnResetDemo: 'Voltar ao exemplo',
+        csvLoaded: 'Pronto! {days} dias ativos carregados localmente (nenhum dado saiu do navegador).',
+        adaptTitle: 'Como atualizar automaticamente',
+        adaptLead: 'O widget lê qualquer URL pública com o schema workouts.json v1 (apenas data, minutos, km e modalidade):',
+        adaptFit2cal: '<strong>Via fit2cal (Google Drive / Calendar):</strong> rode <code>extras/ExportHeatmapGist.gs</code> no Apps Script para atualizar seu GitHub Gist 1x/dia filtrando apenas treinos marcados pelo <code>fit2cal</code>.',
+        adaptStrava: '<strong>Via Strava (GitHub Action):</strong> use o template em <code>adapters/strava-github-action/</code> no seu próprio repositório com cron diário.',
+        adaptSvg: '<strong>Para README do GitHub:</strong> gere um <code>heatmap.svg</code> estático com <code>adapters/svg-badge/generate-svg.mjs</code>.',
+        footerNote: 'workout-heatmap · Projeto pessoal open-source (MIT) de Luthiano Vasconcelos, sem vínculo institucional com o TRE-CE.',
+        themeDark: '☾ Escuro',
+        themeLight: '☀ Claro'
+      },
+      en: {
+        skip: 'Skip to main content',
+        brandSub: 'Workout consistency calendar · MIT · Zero backend',
+        heroTitle: 'Showcase your workout consistency like GitHub',
+        heroLead: 'A lightweight static Web Component to embed your annual workout history on your personal website, blog, or Notion. Zero server, zero public GPS, powered by a single workouts.json file via fit2cal (Google Drive/Calendar), Strava Action, or local CSV.',
+        pill1: 'Zero backend',
+        pill2: 'Web Component + iframe + SVG',
+        pill3: 'Privacy by design (zero GPS/HR)',
+        pill4: 'Native fit2cal integration',
+        cfgTitle: 'Live configurator & embed snippet',
+        cfgLead: 'Adjust the options below to preview the widget live and copy the ready-to-use embed snippet.',
+        cfgSrc: 'workouts.json URL (Gist or Pages)',
+        cfgPalette: 'Color palette',
+        cfgMetric: 'Intensity metric',
+        optMinutes: 'Active minutes (default)',
+        optKm: 'Distance (km)',
+        optCount: 'Workout count',
+        cfgTheme: 'Widget theme',
+        optAuto: 'Automatic',
+        optLight: 'Light',
+        optDark: 'Dark',
+        cfgShowTotals: 'Show annual totals (active days, hours, km, streak)',
+        cfgShowControls: 'Show period, modality filters and totals toggle',
+        btnCopy: 'Copy snippet',
+        copied: 'Snippet copied!',
+        csvTitle: 'Try with your own CSV (100% local)',
+        csvLead: 'Drop an activities.csv exported from Strava to generate your anonymous workouts.json right in your browser and preview it above.',
+        btnPickCsv: 'Choose activities.csv',
+        btnDownloadJson: 'Download workouts.json',
+        btnResetDemo: 'Reset to demo',
+        csvLoaded: 'Done! {days} active days loaded locally (no data left your browser).',
+        adaptTitle: 'How to keep it updated automatically',
+        adaptLead: 'The widget reads any public URL following the workouts.json v1 schema (only date, minutes, km, and modality):',
+        adaptFit2cal: '<strong>Via fit2cal (Google Drive / Calendar):</strong> run <code>extras/ExportHeatmapGist.gs</code> in Apps Script to refresh your GitHub Gist daily using only workouts tagged by <code>fit2cal</code>.',
+        adaptStrava: '<strong>Via Strava (GitHub Action):</strong> use the self-hosted daily cron template in <code>adapters/strava-github-action/</code>.',
+        adaptSvg: '<strong>For GitHub profile README:</strong> generate a static <code>heatmap.svg</code> via <code>adapters/svg-badge/generate-svg.mjs</code>.',
+        footerNote: 'workout-heatmap · Independent open-source project (MIT) by Luthiano Vasconcelos.',
+        themeDark: '☾ Dark',
+        themeLight: '☀ Light'
+      }
+    };
+
+    let currentLang = localStorage.getItem('wh_lang') || ((navigator.language || 'pt-BR').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en');
+    if (currentLang !== 'pt-BR' && currentLang !== 'en') currentLang = 'pt-BR';
+    let embedMode = 'webcomp';
+    let customJson = null;
+
+    const widget = document.getElementById('demoWidget');
+    const cfgSrc = document.getElementById('cfgSrc');
+    const cfgPalette = document.getElementById('cfgPalette');
+    const cfgMetric = document.getElementById('cfgMetric');
+    const cfgTheme = document.getElementById('cfgTheme');
+    const cfgTotals = document.getElementById('cfgTotals');
+    const cfgControls = document.getElementById('cfgControls');
+    const embedSnippet = document.getElementById('embedSnippet');
+    const copyStatus = document.getElementById('copyStatus');
+    const themeToggle = document.getElementById('themeToggle');
+
+    const vwState = { loading: false, initialized: false };
+    function syncVLibras(lang) {
+      const isPt = lang === 'pt-BR';
+      const nodes = document.querySelectorAll('div[vw], [id^="vlibras-"]');
+      if (!isPt) {
+        nodes.forEach((el) => {
+          el.classList.add('wh-vw-hidden');
+          el.hidden = true;
+          el.setAttribute('aria-hidden', 'true');
+          el.style.setProperty('display', 'none', 'important');
+        });
+        return;
+      }
+      if (!document.querySelector('div[vw]')) {
+        const c = document.createElement('div');
+        c.setAttribute('vw', '');
+        c.className = 'enabled';
+        const b = document.createElement('div');
+        b.setAttribute('vw-access-button', '');
+        b.className = 'active';
+        const w = document.createElement('div');
+        w.setAttribute('vw-plugin-wrapper', '');
+        const tw = document.createElement('div');
+        tw.className = 'vw-plugin-top-wrapper';
+        w.appendChild(tw);
+        c.append(b, w);
+        document.body.appendChild(c);
+      }
+      document.querySelectorAll('div[vw], [id^="vlibras-"]').forEach((el) => {
+        el.classList.remove('wh-vw-hidden');
+        el.hidden = false;
+        el.removeAttribute('aria-hidden');
+        el.style.removeProperty('display');
+      });
+      if (vwState.initialized) return;
+      if (window.VLibras && typeof window.VLibras.Widget === 'function') {
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+        vwState.initialized = true;
+        return;
+      }
+      if (vwState.loading) return;
+      vwState.loading = true;
+      const s = document.createElement('script');
+      s.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+      s.async = true;
+      s.addEventListener('load', () => {
+        vwState.loading = false;
+        if (currentLang === 'pt-BR' && window.VLibras && typeof window.VLibras.Widget === 'function') {
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+          vwState.initialized = true;
+        }
+      });
+      s.addEventListener('error', () => { vwState.loading = false; });
+      document.body.appendChild(s);
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('theme-dark', isDark);
+      localStorage.setItem('wh_theme', theme);
+      const t = DICT[currentLang];
+      themeToggle.textContent = isDark ? t.themeLight : t.themeDark;
+    }
+
+    function updateWidgetAndSnippet() {
+      const srcVal = cfgSrc.value.trim() || './demo-data.json';
+      const palette = cfgPalette.value;
+      const metric = cfgMetric.value;
+      const theme = cfgTheme.value;
+      const totals = cfgTotals.checked;
+      const controls = cfgControls.checked;
+
+      widget.setAttribute('lang', currentLang);
+      widget.setAttribute('palette', palette);
+      widget.setAttribute('metric', metric);
+      widget.setAttribute('theme', theme);
+      widget.setAttribute('show-totals', String(totals));
+      widget.setAttribute('show-controls', String(controls));
+      if (!customJson && widget.getAttribute('src') !== srcVal) {
+        widget.setAttribute('src', srcVal);
+      }
+
+      const publicSrc = srcVal.startsWith('http')
+        ? srcVal
+        : 'https://gist.githubusercontent.com/SEU_USUARIO/SEU_GIST_ID/raw/workouts.json';
+
+      if (embedMode === 'webcomp') {
+        embedSnippet.textContent =
+`<script type="module" src="https://luthiano.com/workout-heatmap/workout-heatmap.js"><\/script>
+<workout-heatmap
+  src="${publicSrc}"
+  palette="${palette}"
+  metric="${metric}"
+  theme="${theme}"
+  show-totals="${totals}"
+  show-controls="${controls}"
+></workout-heatmap>`;
+      } else {
+        const q = new URLSearchParams({
+          src: publicSrc,
+          palette,
+          metric,
+          theme,
+          totals: String(totals),
+          controls: String(controls),
+          lang: currentLang
+        });
+        embedSnippet.textContent =
+`<iframe
+  src="https://luthiano.com/workout-heatmap/embed.html?${q.toString()}"
+  title="Workout Heatmap"
+  style="width:100%;max-width:860px;height:340px;border:0;"
+  loading="lazy"
+></iframe>`;
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('wh_lang', lang);
+      document.documentElement.lang = lang;
+      const t = DICT[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (t[key]) el.innerHTML = t[key];
+      });
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const active = btn.dataset.langBtn === lang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      const isDark = document.documentElement.classList.contains('theme-dark');
+      themeToggle.textContent = isDark ? t.themeLight : t.themeDark;
+      syncVLibras(lang);
+      updateWidgetAndSnippet();
+    }
+
+    const savedTheme = localStorage.getItem('wh_theme') || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+    applyLanguage(currentLang);
+
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('theme-dark') ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.langBtn));
+    });
+
+    [cfgSrc, cfgPalette, cfgMetric, cfgTheme, cfgTotals, cfgControls].forEach((el) => {
+      el.addEventListener('input', updateWidgetAndSnippet);
+      el.addEventListener('change', updateWidgetAndSnippet);
+    });
+
+    const tabWebComp = document.getElementById('tabWebComp');
+    const tabIframe = document.getElementById('tabIframe');
+    tabWebComp.addEventListener('click', () => {
+      embedMode = 'webcomp';
+      tabWebComp.classList.add('btn-primary');
+      tabWebComp.setAttribute('aria-selected', 'true');
+      tabIframe.classList.remove('btn-primary');
+      tabIframe.setAttribute('aria-selected', 'false');
+      updateWidgetAndSnippet();
+    });
+    tabIframe.addEventListener('click', () => {
+      embedMode = 'iframe';
+      tabIframe.classList.add('btn-primary');
+      tabIframe.setAttribute('aria-selected', 'true');
+      tabWebComp.classList.remove('btn-primary');
+      tabWebComp.setAttribute('aria-selected', 'false');
+      updateWidgetAndSnippet();
+    });
+
+    document.getElementById('btnCopySnippet').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(embedSnippet.textContent);
+        copyStatus.textContent = DICT[currentLang].copied;
+        setTimeout(() => { copyStatus.textContent = ''; }, 2400);
+      } catch {
+        copyStatus.textContent = 'Ctrl+C';
+      }
+    });
+
+    const csvInput = document.getElementById('csvInput');
+    const btnPickCsv = document.getElementById('btnPickCsv');
+    const btnDownloadJson = document.getElementById('btnDownloadJson');
+    const btnResetDemo = document.getElementById('btnResetDemo');
+    const csvStatus = document.getElementById('csvStatus');
+
+    btnPickCsv.addEventListener('click', () => csvInput.click());
+    csvInput.addEventListener('change', async () => {
+      const file = csvInput.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      customJson = parseStravaCsvToHeatmapJson(text);
+      const dayCount = Object.keys(customJson.days).length;
+      widget.data = customJson;
+      btnDownloadJson.hidden = false;
+      btnResetDemo.hidden = false;
+      csvStatus.textContent = DICT[currentLang].csvLoaded.replace('{days}', String(dayCount));
+      csvInput.value = '';
+    });
+
+    btnDownloadJson.addEventListener('click', () => {
+      if (!customJson) return;
+      const blob = new Blob([JSON.stringify(customJson, null, 2) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'workouts.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    btnResetDemo.addEventListener('click', () => {
+      customJson = null;
+      btnDownloadJson.hidden = true;
+      btnResetDemo.hidden = true;
+      csvStatus.textContent = '';
+      widget.setAttribute('src', cfgSrc.value.trim() || './demo-data.json');
+    });
+  </script>
+</body>
+</html>
