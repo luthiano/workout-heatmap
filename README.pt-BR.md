@@ -10,6 +10,7 @@
 GitHub Action, Web Component (`<workout-heatmap>`), incorporação via `iframe` e gerador de SVG estático — 100% open-source (MIT), sem dependências e com privacidade por arquitetura.
 
 <p>
+  <a href="https://github.com/marketplace/actions/workout-heatmap"><img src="https://img.shields.io/github/v/release/luthiano/workout-heatmap?label=GitHub%20Marketplace&logo=githubactions&logoColor=white&color=2088FF" alt="GitHub Marketplace" /></a>
   <a href="https://github.com/luthiano/workout-heatmap/actions/workflows/ci.yml"><img src="https://github.com/luthiano/workout-heatmap/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://luthiano.com/workout-heatmap/"><img src="https://img.shields.io/badge/Demo_ao_Vivo-009aab?style=flat&logo=googlechrome&logoColor=white" alt="Demo ao Vivo" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg" alt="Licença MIT" /></a>

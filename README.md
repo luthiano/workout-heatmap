@@ -10,6 +10,7 @@
 A zero-dependency, privacy-first GitHub Action, Web Component (`<workout-heatmap>`), iframe embed, and static SVG generator that turns anonymized daily workouts into a GitHub-style contribution graph.
 
 <p>
+  <a href="https://github.com/marketplace/actions/workout-heatmap"><img src="https://img.shields.io/github/v/release/luthiano/workout-heatmap?label=GitHub%20Marketplace&logo=githubactions&logoColor=white&color=2088FF" alt="GitHub Marketplace" /></a>
   <a href="https://github.com/luthiano/workout-heatmap/actions/workflows/ci.yml"><img src="https://github.com/luthiano/workout-heatmap/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://luthiano.com/workout-heatmap/"><img src="https://img.shields.io/badge/Live_Demo-009aab?style=flat&logo=googlechrome&logoColor=white" alt="Live Demo" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
