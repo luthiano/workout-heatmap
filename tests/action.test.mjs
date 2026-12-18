@@ -129,7 +129,7 @@ test('runAction generates light/dark SVGs, GITHUB_OUTPUT, and GITHUB_STEP_SUMMAR
     assert.match(outputText, /active-days=[1-9]\d*/);
 
     const summaryText = fs.readFileSync(ghSummary, 'utf8');
-    assert.ok(summaryText.includes('Workout Consistency Heatmap'));
+    assert.ok(summaryText.includes('Workout Heatmap'));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -201,7 +201,7 @@ test('action.yml meets GitHub Marketplace metadata requirements', () => {
   const iconMatch = yml.match(/^\s+icon:\s*['"]?(.+?)['"]?$/m);
   const colorMatch = yml.match(/^\s+color:\s*['"]?(.+?)['"]?$/m);
 
-  assert.ok(nameMatch && nameMatch[1].length > 0, 'name is required');
+  assert.equal(nameMatch?.[1], 'Workout Heatmap', 'name must match Workout Heatmap');
   assert.ok(descMatch && descMatch[1].length <= 125, 'description must be <= 125 chars');
   assert.equal(usingMatch?.[1], 'node24');
   assert.ok(mainMatch && fs.existsSync(path.join(ROOT_DIR, mainMatch[1])), 'runs.main entrypoint must exist');

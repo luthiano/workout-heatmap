@@ -1,4 +1,4 @@
-name: 'Workout Consistency Heatmap'
+name: 'Workout Heatmap'
 author: 'Luthiano Vasconcelos'
 description: 'Generate privacy-first GitHub-style workout consistency heatmap SVGs (light & dark) from JSON, Gist, or Strava.'
 

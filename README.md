@@ -4,7 +4,7 @@
 
 <div align="center">
 
-# Workout Consistency Heatmap
+# Workout Heatmap
 
 **Show your training consistency alongside your code.**  
 A zero-dependency, privacy-first GitHub Action, Web Component (`<workout-heatmap>`), iframe embed, and static SVG generator that turns anonymized daily workouts into a GitHub-style contribution graph.
@@ -21,7 +21,7 @@ A zero-dependency, privacy-first GitHub Action, Web Component (`<workout-heatmap
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/preview-light.svg" />
-    <img alt="Workout Consistency Heatmap Preview (Light & Dark)" src="./assets/preview-light.svg" width="100%" />
+    <img alt="Workout Heatmap Preview (Light & Dark)" src="./assets/preview-light.svg" width="100%" />
   </picture>
 </a>
 
@@ -31,7 +31,7 @@ A zero-dependency, privacy-first GitHub Action, Web Component (`<workout-heatmap
 
 ---
 
-## Why Workout Consistency Heatmap?
+## Why Workout Heatmap?
 
 - **Privacy by architecture:** Publishes **only anonymized daily totals** (`YYYY-MM-DD`, active minutes, distance, and sport type). Never exposes GPS routes, home neighborhoods, heart-rate biometrics, or exact daily schedules.
 - **Zero backend, zero dependencies:** Runs directly on GitHub Actions (`node24`) or in the browser with vanilla HTML/JS. No external SaaS server, no API key shared with third parties, and zero `npm` packages.
@@ -50,7 +50,7 @@ Ideal if you export anonymized totals from [`fit2cal`](https://github.com/luthia
 Create `.github/workflows/update-workout-heatmap.yml` in your `<username>/<username>` profile repository:
 
 ```yaml
-name: Update Workout Consistency Heatmap
+name: Update Workout Heatmap
 
 on:
   schedule:
@@ -113,7 +113,7 @@ GitHub automatically switches between Light and Dark SVGs using the standard `<p
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/workout-heatmap-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/workout-heatmap-light.svg" />
-  <img alt="Workout Consistency Heatmap" src="./assets/workout-heatmap-light.svg" width="100%" />
+  <img alt="Workout Heatmap" src="./assets/workout-heatmap-light.svg" width="100%" />
 </picture>
 ```
 

@@ -39,7 +39,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Run Workout Consistency Heatmap Action (EN)
+      - name: Run Workout Heatmap Action (EN)
         id: hm-en
         uses: ./
         with:
@@ -51,7 +51,7 @@ jobs:
           year: '2026'
           totals: 'true'
 
-      - name: Run Workout Consistency Heatmap Action (PT-BR)
+      - name: Run Workout Heatmap Action (PT-BR)
         id: hm-pt
         uses: ./
         with:

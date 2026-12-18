@@ -203,7 +203,7 @@ export async function runAction() {
 
   if (writeSummary) {
     const summaryLines = [
-      '### Workout Consistency Heatmap',
+      '### Workout Heatmap',
       '',
       `- **Source:** ${dataOriginLabel}`,
       `- **Options:** palette=\`${palette}\`, lang=\`${lang}\`, metric=\`${metric}\`, sport=\`${sport}\`, year=\`${year}\``,

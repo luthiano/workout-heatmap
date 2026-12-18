@@ -4,7 +4,7 @@
 
 <div align="center">
 
-# Workout Consistency Heatmap
+# Workout Heatmap
 
 **Exiba sua consistência de treinos ao lado dos seus commits.**  
 GitHub Action, Web Component (`<workout-heatmap>`), incorporação via `iframe` e gerador de SVG estático — 100% open-source (MIT), sem dependências e com privacidade por arquitetura.
@@ -21,7 +21,7 @@ GitHub Action, Web Component (`<workout-heatmap>`), incorporação via `iframe` 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/preview-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/preview-light.svg" />
-    <img alt="Prévia do Workout Consistency Heatmap (Claro e Escuro)" src="./assets/preview-light.svg" width="100%" />
+    <img alt="Prévia do Workout Heatmap (Claro e Escuro)" src="./assets/preview-light.svg" width="100%" />
   </picture>
 </a>
 
@@ -50,7 +50,7 @@ Ideal para quem exporta totais anonimizados via [`fit2cal`](https://github.com/l
 Crie `.github/workflows/update-workout-heatmap.yml` no repositório do seu perfil (`<usuario>/<usuario>`):
 
 ```yaml
-name: Atualizar Mapa de Consistência de Treinos
+name: Atualizar Workout Heatmap
 
 on:
   schedule:
