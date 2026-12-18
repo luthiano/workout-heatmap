@@ -12,23 +12,25 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+
+      - name: Fetch anonymized Strava workouts & generate Light/Dark SVGs
+        uses: luthiano/workout-heatmap@v1
         with:
-          node-version: '20'
-      - name: Fetch anonymized daily workouts from Strava
-        env:
-          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
-          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
-          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
-          OUTPUT_PATH: data/workouts.json
-        run: node adapters/strava-github-action/fetch-strava.mjs
-      - name: Generate static SVG for GitHub README (optional)
-        run: node adapters/svg-badge/generate-svg.mjs data/workouts.json data/heatmap.svg --theme=dark --palette=teal --lang=en
+          strava-client-id: ${{ secrets.STRAVA_CLIENT_ID }}
+          strava-client-secret: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          strava-refresh-token: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+          output-json: data/workouts.json
+          output-light: assets/workout-heatmap-light.svg
+          output-dark: assets/workout-heatmap-dark.svg
+          palette: teal
+          lang: en
+          totals: 'true'
+
       - name: Commit updated files if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/workouts.json data/heatmap.svg
-          git diff --cached --quiet || git commit -m "chore: update workout heatmap data"
+          git add data/workouts.json assets/workout-heatmap-light.svg assets/workout-heatmap-dark.svg
+          git diff --cached --quiet || git commit -m "chore: update workout heatmap"
           git push

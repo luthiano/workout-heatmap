@@ -1,0 +1,407 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="814" height="246" viewBox="0 0 814 246" role="img" aria-label="Workout Consistency">
+  <defs><style>.t{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}</style></defs>
+  <rect x="0.5" y="0.5" width="813" height="245" rx="14" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="25" cy="24" r="4" fill="#2ac7d8"/>
+  <text class="t" x="36" y="28" font-size="14.5" font-weight="700" fill="#e6edf3">Workout Consistency</text>
+  <text class="t" x="794" y="28" text-anchor="end" font-size="11.5" font-weight="600" fill="#8b949e">214 workouts · 2026</text>
+  <rect x="20.0" y="42" width="186.0" height="42" rx="9" fill="#161b22" stroke="#30363d"/>
+  <text class="t" x="31.0" y="58" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#8b949e">ACTIVE DAYS</text>
+  <text class="t" x="31.0" y="76" font-size="14.5" font-weight="800" fill="#e6edf3">187</text>
+  <rect x="216.0" y="42" width="186.0" height="42" rx="9" fill="#161b22" stroke="#30363d"/>
+  <text class="t" x="227.0" y="58" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#8b949e">HOURS</text>
+  <text class="t" x="227.0" y="76" font-size="14.5" font-weight="800" fill="#e6edf3">189.0 h</text>
+  <rect x="412.0" y="42" width="186.0" height="42" rx="9" fill="#161b22" stroke="#30363d"/>
+  <text class="t" x="423.0" y="58" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#8b949e">DISTANCE</text>
+  <text class="t" x="423.0" y="76" font-size="14.5" font-weight="800" fill="#e6edf3">1603.6 km</text>
+  <rect x="608.0" y="42" width="186.0" height="42" rx="9" fill="#161b22" stroke="#30363d"/>
+  <text class="t" x="619.0" y="58" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#8b949e">LONGEST STREAK</text>
+  <text class="t" x="619.0" y="76" font-size="14.5" font-weight="800" fill="#e6edf3">11 days</text>
+  <text class="t" x="52" y="109" font-size="10" fill="#8b949e">Jan</text>
+  <text class="t" x="122" y="109" font-size="10" fill="#8b949e">Feb</text>
+  <text class="t" x="178" y="109" font-size="10" fill="#8b949e">Mar</text>
+  <text class="t" x="248" y="109" font-size="10" fill="#8b949e">Apr</text>
+  <text class="t" x="304" y="109" font-size="10" fill="#8b949e">May</text>
+  <text class="t" x="374" y="109" font-size="10" fill="#8b949e">Jun</text>
+  <text class="t" x="430" y="109" font-size="10" fill="#8b949e">Jul</text>
+  <text class="t" x="486" y="109" font-size="10" fill="#8b949e">Aug</text>
+  <text class="t" x="556" y="109" font-size="10" fill="#8b949e">Sep</text>
+  <text class="t" x="612" y="109" font-size="10" fill="#8b949e">Oct</text>
+  <text class="t" x="668" y="109" font-size="10" fill="#8b949e">Nov</text>
+  <text class="t" x="738" y="109" font-size="10" fill="#8b949e">Dec</text>
+  <text class="t" x="20" y="141" font-size="10" fill="#8b949e">Mon</text>
+  <text class="t" x="20" y="169" font-size="10" fill="#8b949e">Wed</text>
+  <text class="t" x="20" y="197" font-size="10" fill="#8b949e">Fri</text>
+  <rect x="52" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-01-01: 61 min</title></rect>
+  <rect x="52" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-02: 0</title></rect>
+  <rect x="52" y="202" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-01-03: 83 min, 7.1 km</title></rect>
+  <rect x="66" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-01-04: 57 min</title></rect>
+  <rect x="66" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-01-05: 35 min, 5.7 km</title></rect>
+  <rect x="66" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-06: 0</title></rect>
+  <rect x="66" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-07: 0</title></rect>
+  <rect x="66" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-01-08: 43 min</title></rect>
+  <rect x="66" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-09: 0</title></rect>
+  <rect x="66" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-01-10: 64 min</title></rect>
+  <rect x="80" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-01-11: 43 min</title></rect>
+  <rect x="80" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-12: 0</title></rect>
+  <rect x="80" y="146" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-01-13: 106 min, 34.8 km</title></rect>
+  <rect x="80" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-01-14: 42 min, 8.0 km</title></rect>
+  <rect x="80" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-01-15: 54 min</title></rect>
+  <rect x="80" y="188" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-01-16: 110 min, 36.2 km</title></rect>
+  <rect x="80" y="202" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-01-17: 29 min</title></rect>
+  <rect x="94" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-01-18: 38 min</title></rect>
+  <rect x="94" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-01-19: 32 min, 5.2 km</title></rect>
+  <rect x="94" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-20: 0</title></rect>
+  <rect x="94" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-21: 0</title></rect>
+  <rect x="94" y="174" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-01-22: 91 min, 35.5 km</title></rect>
+  <rect x="94" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-23: 0</title></rect>
+  <rect x="94" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-01-24: 51 min</title></rect>
+  <rect x="108" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-25: 0</title></rect>
+  <rect x="108" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-01-26: 46 min, 7.9 km</title></rect>
+  <rect x="108" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-01-27: 35 min, 5.8 km</title></rect>
+  <rect x="108" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-28: 0</title></rect>
+  <rect x="108" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-29: 0</title></rect>
+  <rect x="108" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-01-30: 61 min, 11.4 km</title></rect>
+  <rect x="108" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-01-31: 0</title></rect>
+  <rect x="122" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-01: 0</title></rect>
+  <rect x="122" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-02: 0</title></rect>
+  <rect x="122" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-03: 0</title></rect>
+  <rect x="122" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-04: 0</title></rect>
+  <rect x="122" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-05: 0</title></rect>
+  <rect x="122" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-06: 0</title></rect>
+  <rect x="122" y="202" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-02-07: 45 min, 7.4 km</title></rect>
+  <rect x="136" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-08: 0</title></rect>
+  <rect x="136" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-09: 0</title></rect>
+  <rect x="136" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-10: 0</title></rect>
+  <rect x="136" y="160" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-02-11: 64 min, 11.3 km</title></rect>
+  <rect x="136" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-02-12: 45 min, 7.7 km</title></rect>
+  <rect x="136" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-13: 0</title></rect>
+  <rect x="136" y="202" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-02-14: 29 min, 5.1 km</title></rect>
+  <rect x="150" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-02-15: 53 min, 9.0 km</title></rect>
+  <rect x="150" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-02-16: 66 min, 11.2 km</title></rect>
+  <rect x="150" y="146" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-02-17: 77 min, 29.0 km</title></rect>
+  <rect x="150" y="160" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-02-18: 28 min</title></rect>
+  <rect x="150" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-19: 0</title></rect>
+  <rect x="150" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-20: 0</title></rect>
+  <rect x="150" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-02-21: 56 min</title></rect>
+  <rect x="164" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-02-22: 37 min, 1.2 km</title></rect>
+  <rect x="164" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-02-23: 73 min, 4.3 km</title></rect>
+  <rect x="164" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-24: 0</title></rect>
+  <rect x="164" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-02-25: 0</title></rect>
+  <rect x="164" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-02-26: 55 min</title></rect>
+  <rect x="164" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-02-27: 51 min</title></rect>
+  <rect x="164" y="202" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-02-28: 145 min, 35.6 km</title></rect>
+  <rect x="178" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-03-01: 57 min, 9.9 km</title></rect>
+  <rect x="178" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-03-02: 0</title></rect>
+  <rect x="178" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-03-03: 0</title></rect>
+  <rect x="178" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-04: 45 min, 7.2 km</title></rect>
+  <rect x="178" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-05: 47 min</title></rect>
+  <rect x="178" y="188" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-03-06: 121 min, 40.8 km</title></rect>
+  <rect x="178" y="202" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-07: 33 min, 2.2 km</title></rect>
+  <rect x="192" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-08: 37 min</title></rect>
+  <rect x="192" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-09: 44 min, 7.2 km</title></rect>
+  <rect x="192" y="146" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-03-10: 29 min, 5.3 km</title></rect>
+  <rect x="192" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-11: 44 min, 1.4 km</title></rect>
+  <rect x="192" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-03-12: 57 min</title></rect>
+  <rect x="192" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-03-13: 50 min</title></rect>
+  <rect x="192" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-03-14: 0</title></rect>
+  <rect x="206" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-03-15: 0</title></rect>
+  <rect x="206" y="132" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-03-16: 27 min, 4.9 km</title></rect>
+  <rect x="206" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-03-17: 0</title></rect>
+  <rect x="206" y="160" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-03-18: 61 min</title></rect>
+  <rect x="206" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-19: 40 min</title></rect>
+  <rect x="206" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-03-20: 0</title></rect>
+  <rect x="206" y="202" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-03-21: 157 min, 43.7 km</title></rect>
+  <rect x="220" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-03-22: 55 min</title></rect>
+  <rect x="220" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-23: 36 min</title></rect>
+  <rect x="220" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-24: 31 min, 5.7 km</title></rect>
+  <rect x="220" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-25: 46 min</title></rect>
+  <rect x="220" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-03-26: 33 min, 6.1 km</title></rect>
+  <rect x="220" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-03-27: 66 min, 11.4 km</title></rect>
+  <rect x="220" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-03-28: 63 min, 11.5 km</title></rect>
+  <rect x="234" y="118" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-03-29: 27 min, 5.2 km</title></rect>
+  <rect x="234" y="132" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-03-30: 89 min, 6.8 km</title></rect>
+  <rect x="234" y="146" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-03-31: 70 min, 5.0 km</title></rect>
+  <rect x="234" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-01: 0</title></rect>
+  <rect x="234" y="174" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-04-02: 97 min, 36.9 km</title></rect>
+  <rect x="234" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-03: 0</title></rect>
+  <rect x="234" y="202" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-04-04: 95 min, 5.9 km</title></rect>
+  <rect x="248" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-05: 0</title></rect>
+  <rect x="248" y="132" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-04-06: 29 min, 4.6 km</title></rect>
+  <rect x="248" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-04-07: 43 min, 7.9 km</title></rect>
+  <rect x="248" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-08: 0</title></rect>
+  <rect x="248" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-09: 0</title></rect>
+  <rect x="248" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-10: 0</title></rect>
+  <rect x="248" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-04-11: 56 min</title></rect>
+  <rect x="262" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-04-12: 60 min, 20.5 km</title></rect>
+  <rect x="262" y="132" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-04-13: 87 min, 33.7 km</title></rect>
+  <rect x="262" y="146" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-04-14: 58 min, 10.0 km</title></rect>
+  <rect x="262" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-15: 0</title></rect>
+  <rect x="262" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-16: 0</title></rect>
+  <rect x="262" y="188" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-04-17: 26 min, 5.0 km</title></rect>
+  <rect x="262" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-18: 0</title></rect>
+  <rect x="276" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-19: 0</title></rect>
+  <rect x="276" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-20: 0</title></rect>
+  <rect x="276" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-21: 0</title></rect>
+  <rect x="276" y="160" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-04-22: 76 min, 13.7 km</title></rect>
+  <rect x="276" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-23: 0</title></rect>
+  <rect x="276" y="188" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-04-24: 100 min, 32.3 km</title></rect>
+  <rect x="276" y="202" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-04-25: 39 min</title></rect>
+  <rect x="290" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-04-26: 75 min</title></rect>
+  <rect x="290" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-27: 0</title></rect>
+  <rect x="290" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-28: 0</title></rect>
+  <rect x="290" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-29: 0</title></rect>
+  <rect x="290" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-04-30: 0</title></rect>
+  <rect x="290" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-01: 0</title></rect>
+  <rect x="290" y="202" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-05-02: 92 min, 5.9 km</title></rect>
+  <rect x="304" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-03: 0</title></rect>
+  <rect x="304" y="132" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-05-04: 106 min, 41.6 km</title></rect>
+  <rect x="304" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-05: 0</title></rect>
+  <rect x="304" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-05-06: 40 min</title></rect>
+  <rect x="304" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-05-07: 40 min, 6.9 km</title></rect>
+  <rect x="304" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-08: 0</title></rect>
+  <rect x="304" y="202" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-05-09: 46 min</title></rect>
+  <rect x="318" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-10: 0</title></rect>
+  <rect x="318" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-11: 0</title></rect>
+  <rect x="318" y="146" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-05-12: 73 min, 12.4 km</title></rect>
+  <rect x="318" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-13: 0</title></rect>
+  <rect x="318" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-14: 0</title></rect>
+  <rect x="318" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-15: 0</title></rect>
+  <rect x="318" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-16: 0</title></rect>
+  <rect x="332" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-17: 0</title></rect>
+  <rect x="332" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-05-18: 50 min, 9.2 km</title></rect>
+  <rect x="332" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-05-19: 39 min</title></rect>
+  <rect x="332" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-20: 0</title></rect>
+  <rect x="332" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-05-21: 52 min, 9.4 km</title></rect>
+  <rect x="332" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-05-22: 78 min, 13.1 km</title></rect>
+  <rect x="332" y="202" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-05-23: 96 min, 9.0 km</title></rect>
+  <rect x="346" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-24: 0</title></rect>
+  <rect x="346" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-05-25: 33 min, 6.1 km</title></rect>
+  <rect x="346" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-05-26: 43 min</title></rect>
+  <rect x="346" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-27: 0</title></rect>
+  <rect x="346" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-05-28: 0</title></rect>
+  <rect x="346" y="188" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-05-29: 80 min, 4.9 km</title></rect>
+  <rect x="346" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-05-30: 50 min</title></rect>
+  <rect x="360" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-05-31: 53 min</title></rect>
+  <rect x="360" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-06-01: 68 min, 12.9 km</title></rect>
+  <rect x="360" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-02: 0</title></rect>
+  <rect x="360" y="160" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-06-03: 55 min, 10.4 km</title></rect>
+  <rect x="360" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-06-04: 41 min, 6.9 km</title></rect>
+  <rect x="360" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-06-05: 77 min, 12.7 km</title></rect>
+  <rect x="360" y="202" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-06-06: 49 min</title></rect>
+  <rect x="374" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-07: 0</title></rect>
+  <rect x="374" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-08: 0</title></rect>
+  <rect x="374" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-09: 0</title></rect>
+  <rect x="374" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-10: 0</title></rect>
+  <rect x="374" y="174" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-06-11: 96 min, 37.5 km</title></rect>
+  <rect x="374" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-12: 0</title></rect>
+  <rect x="374" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-13: 0</title></rect>
+  <rect x="388" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-06-14: 43 min</title></rect>
+  <rect x="388" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-06-15: 62 min, 22.6 km</title></rect>
+  <rect x="388" y="146" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-06-16: 59 min, 23.2 km</title></rect>
+  <rect x="388" y="160" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-06-17: 71 min, 5.3 km</title></rect>
+  <rect x="388" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-06-18: 45 min</title></rect>
+  <rect x="388" y="188" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-06-19: 45 min</title></rect>
+  <rect x="388" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-06-20: 57 min</title></rect>
+  <rect x="402" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-06-21: 43 min</title></rect>
+  <rect x="402" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-22: 0</title></rect>
+  <rect x="402" y="146" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-06-23: 51 min, 8.7 km</title></rect>
+  <rect x="402" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-24: 0</title></rect>
+  <rect x="402" y="174" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-06-25: 88 min, 2.3 km</title></rect>
+  <rect x="402" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-26: 0</title></rect>
+  <rect x="402" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-27: 0</title></rect>
+  <rect x="416" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-28: 0</title></rect>
+  <rect x="416" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-06-29: 0</title></rect>
+  <rect x="416" y="146" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-06-30: 131 min, 33.9 km</title></rect>
+  <rect x="416" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-01: 0</title></rect>
+  <rect x="416" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-07-02: 57 min, 10.0 km</title></rect>
+  <rect x="416" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-03: 0</title></rect>
+  <rect x="416" y="202" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-07-04: 98 min, 9.2 km</title></rect>
+  <rect x="430" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-05: 0</title></rect>
+  <rect x="430" y="132" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-07-06: 108 min, 10.9 km</title></rect>
+  <rect x="430" y="146" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-07-07: 87 min, 6.8 km</title></rect>
+  <rect x="430" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-08: 0</title></rect>
+  <rect x="430" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-09: 0</title></rect>
+  <rect x="430" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-10: 0</title></rect>
+  <rect x="430" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-11: 0</title></rect>
+  <rect x="444" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-12: 0</title></rect>
+  <rect x="444" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-07-13: 59 min</title></rect>
+  <rect x="444" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-14: 0</title></rect>
+  <rect x="444" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-15: 0</title></rect>
+  <rect x="444" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-16: 0</title></rect>
+  <rect x="444" y="188" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-07-17: 123 min, 13.6 km</title></rect>
+  <rect x="444" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-07-18: 76 min, 13.8 km</title></rect>
+  <rect x="458" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-19: 0</title></rect>
+  <rect x="458" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-20: 0</title></rect>
+  <rect x="458" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-21: 0</title></rect>
+  <rect x="458" y="160" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-07-22: 80 min, 28.7 km</title></rect>
+  <rect x="458" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-07-23: 62 min</title></rect>
+  <rect x="458" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-24: 0</title></rect>
+  <rect x="458" y="202" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-07-25: 81 min, 5.8 km</title></rect>
+  <rect x="472" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-26: 0</title></rect>
+  <rect x="472" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-07-27: 46 min</title></rect>
+  <rect x="472" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-07-28: 43 min</title></rect>
+  <rect x="472" y="160" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-07-29: 67 min, 11.0 km</title></rect>
+  <rect x="472" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-07-30: 0</title></rect>
+  <rect x="472" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-07-31: 59 min, 11.3 km</title></rect>
+  <rect x="472" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-01: 50 min</title></rect>
+  <rect x="486" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-02: 0</title></rect>
+  <rect x="486" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-03: 65 min</title></rect>
+  <rect x="486" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-04: 0</title></rect>
+  <rect x="486" y="160" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-05: 56 min</title></rect>
+  <rect x="486" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-06: 0</title></rect>
+  <rect x="486" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-07: 66 min, 11.4 km</title></rect>
+  <rect x="486" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-08: 0</title></rect>
+  <rect x="500" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-09: 0</title></rect>
+  <rect x="500" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-10: 68 min, 13.0 km</title></rect>
+  <rect x="500" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-08-11: 43 min, 6.9 km</title></rect>
+  <rect x="500" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-12: 0</title></rect>
+  <rect x="500" y="174" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-08-13: 45 min</title></rect>
+  <rect x="500" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-14: 71 min, 28.2 km</title></rect>
+  <rect x="500" y="202" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-08-15: 43 min</title></rect>
+  <rect x="514" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-16: 0</title></rect>
+  <rect x="514" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-08-17: 43 min</title></rect>
+  <rect x="514" y="146" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-08-18: 83 min, 13.9 km</title></rect>
+  <rect x="514" y="160" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-19: 56 min</title></rect>
+  <rect x="514" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-20: 74 min, 13.3 km</title></rect>
+  <rect x="514" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-21: 0</title></rect>
+  <rect x="514" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-22: 0</title></rect>
+  <rect x="528" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-23: 51 min, 8.6 km</title></rect>
+  <rect x="528" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-08-24: 46 min, 2.2 km</title></rect>
+  <rect x="528" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-25: 0</title></rect>
+  <rect x="528" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-08-26: 32 min, 5.8 km</title></rect>
+  <rect x="528" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-27: 55 min, 10.1 km</title></rect>
+  <rect x="528" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-08-28: 65 min, 11.0 km</title></rect>
+  <rect x="528" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-29: 0</title></rect>
+  <rect x="542" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-30: 0</title></rect>
+  <rect x="542" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-08-31: 0</title></rect>
+  <rect x="542" y="146" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-09-01: 115 min, 41.3 km</title></rect>
+  <rect x="542" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-02: 0</title></rect>
+  <rect x="542" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-09-03: 72 min, 12.1 km</title></rect>
+  <rect x="542" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-04: 0</title></rect>
+  <rect x="542" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-05: 0</title></rect>
+  <rect x="556" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-06: 0</title></rect>
+  <rect x="556" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-09-07: 30 min, 5.3 km</title></rect>
+  <rect x="556" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-08: 0</title></rect>
+  <rect x="556" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-09-09: 49 min</title></rect>
+  <rect x="556" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-09-10: 57 min, 10.3 km</title></rect>
+  <rect x="556" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-11: 0</title></rect>
+  <rect x="556" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-09-12: 67 min, 12.4 km</title></rect>
+  <rect x="570" y="118" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-09-13: 81 min, 13.8 km</title></rect>
+  <rect x="570" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-14: 0</title></rect>
+  <rect x="570" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-15: 0</title></rect>
+  <rect x="570" y="160" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-09-16: 151 min, 37.9 km</title></rect>
+  <rect x="570" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-17: 0</title></rect>
+  <rect x="570" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-18: 0</title></rect>
+  <rect x="570" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-19: 0</title></rect>
+  <rect x="584" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-20: 0</title></rect>
+  <rect x="584" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-21: 0</title></rect>
+  <rect x="584" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-22: 0</title></rect>
+  <rect x="584" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-23: 0</title></rect>
+  <rect x="584" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-09-24: 71 min, 11.9 km</title></rect>
+  <rect x="584" y="188" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-09-25: 44 min</title></rect>
+  <rect x="584" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-26: 0</title></rect>
+  <rect x="598" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-09-27: 35 min</title></rect>
+  <rect x="598" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-09-28: 55 min</title></rect>
+  <rect x="598" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-29: 0</title></rect>
+  <rect x="598" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-09-30: 0</title></rect>
+  <rect x="598" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-01: 0</title></rect>
+  <rect x="598" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-02: 0</title></rect>
+  <rect x="598" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-10-03: 79 min, 4.7 km</title></rect>
+  <rect x="612" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-04: 48 min, 8.5 km</title></rect>
+  <rect x="612" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-10-05: 63 min, 10.0 km</title></rect>
+  <rect x="612" y="146" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-10-06: 28 min, 4.9 km</title></rect>
+  <rect x="612" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-07: 0</title></rect>
+  <rect x="612" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-08: 0</title></rect>
+  <rect x="612" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-09: 0</title></rect>
+  <rect x="612" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-10: 0</title></rect>
+  <rect x="626" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-10-11: 53 min</title></rect>
+  <rect x="626" y="132" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-10-12: 111 min, 40.1 km</title></rect>
+  <rect x="626" y="146" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-10-13: 117 min, 12.9 km</title></rect>
+  <rect x="626" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-14: 0</title></rect>
+  <rect x="626" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-15: 0</title></rect>
+  <rect x="626" y="188" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-16: 42 min</title></rect>
+  <rect x="626" y="202" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-17: 41 min, 7.4 km</title></rect>
+  <rect x="640" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-18: 43 min</title></rect>
+  <rect x="640" y="132" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-10-19: 63 min, 10.3 km</title></rect>
+  <rect x="640" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-20: 49 min</title></rect>
+  <rect x="640" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-21: 41 min, 7.9 km</title></rect>
+  <rect x="640" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-22: 0</title></rect>
+  <rect x="640" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-23: 0</title></rect>
+  <rect x="640" y="202" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-10-24: 26 min, 4.9 km</title></rect>
+  <rect x="654" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-25: 47 min</title></rect>
+  <rect x="654" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-26: 37 min, 6.2 km</title></rect>
+  <rect x="654" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-10-27: 0</title></rect>
+  <rect x="654" y="160" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-28: 30 min, 5.7 km</title></rect>
+  <rect x="654" y="174" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-10-29: 98 min, 8.6 km</title></rect>
+  <rect x="654" y="188" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-10-30: 31 min, 5.0 km</title></rect>
+  <rect x="654" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-10-31: 61 min, 11.3 km</title></rect>
+  <rect x="668" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-01: 0</title></rect>
+  <rect x="668" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-02: 0</title></rect>
+  <rect x="668" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-03: 0</title></rect>
+  <rect x="668" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-04: 0</title></rect>
+  <rect x="668" y="174" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-11-05: 81 min, 5.7 km</title></rect>
+  <rect x="668" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-06: 0</title></rect>
+  <rect x="668" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-11-07: 51 min</title></rect>
+  <rect x="682" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-08: 0</title></rect>
+  <rect x="682" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-09: 0</title></rect>
+  <rect x="682" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-10: 0</title></rect>
+  <rect x="682" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-11: 0</title></rect>
+  <rect x="682" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-11-12: 62 min</title></rect>
+  <rect x="682" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-11-13: 75 min, 28.1 km</title></rect>
+  <rect x="682" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-11-14: 76 min, 12.3 km</title></rect>
+  <rect x="696" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-15: 0</title></rect>
+  <rect x="696" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-16: 0</title></rect>
+  <rect x="696" y="146" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-11-17: 86 min, 14.0 km</title></rect>
+  <rect x="696" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-18: 0</title></rect>
+  <rect x="696" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-19: 0</title></rect>
+  <rect x="696" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-20: 0</title></rect>
+  <rect x="696" y="202" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-11-21: 71 min, 4.6 km</title></rect>
+  <rect x="710" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-22: 0</title></rect>
+  <rect x="710" y="132" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-11-23: 90 min, 7.5 km</title></rect>
+  <rect x="710" y="146" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-11-24: 64 min, 21.8 km</title></rect>
+  <rect x="710" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-25: 0</title></rect>
+  <rect x="710" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-26: 0</title></rect>
+  <rect x="710" y="188" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-11-27: 36 min, 5.9 km</title></rect>
+  <rect x="710" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-11-28: 0</title></rect>
+  <rect x="724" y="118" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-11-29: 63 min, 11.1 km</title></rect>
+  <rect x="724" y="132" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-11-30: 34 min, 1.7 km</title></rect>
+  <rect x="724" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-01: 0</title></rect>
+  <rect x="724" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-02: 0</title></rect>
+  <rect x="724" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-03: 0</title></rect>
+  <rect x="724" y="188" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-12-04: 58 min</title></rect>
+  <rect x="724" y="202" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-12-05: 39 min</title></rect>
+  <rect x="738" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-06: 0</title></rect>
+  <rect x="738" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-07: 0</title></rect>
+  <rect x="738" y="146" width="11" height="11" rx="2.5" fill="#34d2e2"><title>2026-12-08: 105 min, 9.1 km</title></rect>
+  <rect x="738" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-09: 0</title></rect>
+  <rect x="738" y="174" width="11" height="11" rx="2.5" fill="#0e95a5"><title>2026-12-10: 68 min, 11.1 km</title></rect>
+  <rect x="738" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-11: 0</title></rect>
+  <rect x="738" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-12: 0</title></rect>
+  <rect x="752" y="118" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-12-13: 48 min</title></rect>
+  <rect x="752" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-14: 0</title></rect>
+  <rect x="752" y="146" width="11" height="11" rx="2.5" fill="#0c6b77"><title>2026-12-15: 49 min, 7.9 km</title></rect>
+  <rect x="752" y="160" width="11" height="11" rx="2.5" fill="#0d444d"><title>2026-12-16: 28 min, 4.8 km</title></rect>
+  <rect x="752" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-17: 0</title></rect>
+  <rect x="752" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-18: 0</title></rect>
+  <rect x="752" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-19: 0</title></rect>
+  <rect x="766" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-20: 0</title></rect>
+  <rect x="766" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-21: 0</title></rect>
+  <rect x="766" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-22: 0</title></rect>
+  <rect x="766" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-23: 0</title></rect>
+  <rect x="766" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-24: 0</title></rect>
+  <rect x="766" y="188" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-25: 0</title></rect>
+  <rect x="766" y="202" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-26: 0</title></rect>
+  <rect x="780" y="118" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-27: 0</title></rect>
+  <rect x="780" y="132" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-28: 0</title></rect>
+  <rect x="780" y="146" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-29: 0</title></rect>
+  <rect x="780" y="160" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-30: 0</title></rect>
+  <rect x="780" y="174" width="11" height="11" rx="2.5" fill="#1b2838"><title>2026-12-31: 0</title></rect>
+  <text class="t" x="20" y="234" font-size="10" fill="#8b949e">🏃‍♂️ Run  ·  🏋️ Strength  ·  🚴 Cycling  ·  🧘 Yoga / Pilates   ·   Updated 2026-12-16</text>
+  <text class="t" x="686" y="234" font-size="10" fill="#8b949e">Less</text>
+  <rect x="720" y="225" width="10" height="10" rx="2.5" fill="#1b2838"/>
+  <rect x="733" y="225" width="10" height="10" rx="2.5" fill="#0d444d"/>
+  <rect x="746" y="225" width="10" height="10" rx="2.5" fill="#0c6b77"/>
+  <rect x="759" y="225" width="10" height="10" rx="2.5" fill="#0e95a5"/>
+  <rect x="772" y="225" width="10" height="10" rx="2.5" fill="#34d2e2"/>
+  <text class="t" x="794" y="234" text-anchor="end" font-size="10" fill="#8b949e">More</text>
+</svg>

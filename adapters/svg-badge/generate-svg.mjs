@@ -5,42 +5,26 @@
  * Usage:
  *   node adapters/svg-badge/generate-svg.mjs [input.json|https://...] [output.svg]
  *     [--theme=light|dark] [--palette=teal|green|orange|blue]
- *     [--lang=pt-BR|en] [--totals=true|false] [--year=rolling|2026] [--title=...]
+ *     [--lang=pt-BR|en] [--totals=true|false] [--year=rolling|2026]
+ *     [--metric=minutes|km|count] [--sport=all|run|strength|...] [--title=...]
  *
- * Zero dependencies (Node.js 18+). MIT License.
+ * Zero dependencies (Node.js 20+). MIT License.
  */
 
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   PALETTES,
   SPORT_META,
+  normalizeSportKey,
   normalizeDataset,
   buildCalendarGrid,
   computeStats,
   getAvailableSports
 } from '../../workout-heatmap.js';
 
-const args = process.argv.slice(2);
-const positional = args.filter((a) => !a.startsWith('--'));
-const flags = Object.fromEntries(
-  args
-    .filter((a) => a.startsWith('--'))
-    .map((a) => {
-      const [k, ...rest] = a.slice(2).split('=');
-      return [k, rest.join('=') || 'true'];
-    })
-);
-
-const inputSource = positional[0] || 'demo-data.json';
-const outputPath = positional[1] || 'heatmap.svg';
-const theme = flags.theme === 'dark' ? 'dark' : 'light';
-const paletteKey = PALETTES[flags.palette] ? flags.palette : 'teal';
-const lang = flags.lang === 'en' ? 'en' : 'pt-BR';
-const showTotals = flags.totals !== 'false';
-const year = flags.year || 'rolling';
-const customTitle = flags.title || '';
-
-function escXml(str) {
+export function escXml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -49,7 +33,7 @@ function escXml(str) {
     .replace(/'/g, '&apos;');
 }
 
-async function loadRawJson(source) {
+export async function loadRawJson(source) {
   if (/^https?:\/\//i.test(source)) {
     const resp = await fetch(source, {
       headers: { Accept: 'application/json', 'User-Agent': 'workout-heatmap-svg-generator/1.0' }
@@ -60,16 +44,34 @@ async function loadRawJson(source) {
   return JSON.parse(fs.readFileSync(source, 'utf8'));
 }
 
-async function main() {
-  const raw = await loadRawJson(inputSource);
+export function normalizeLang(rawLang) {
+  const s = String(rawLang || '').trim().toLowerCase();
+  if (s === 'pt' || s === 'pt-br' || s === 'pt_br') return 'pt-BR';
+  return 'en';
+}
+
+export function renderWorkoutHeatmapSvg(raw, options = {}) {
+  const theme = options.theme === 'dark' ? 'dark' : 'light';
+  const paletteKey = PALETTES[options.palette] ? options.palette : 'teal';
+  const lang = normalizeLang(options.lang || 'pt-BR');
+  const showTotals = options.totals !== false && options.totals !== 'false';
+  const year = options.year || 'rolling';
+  const metric = ['minutes', 'km', 'count'].includes(options.metric) ? options.metric : 'minutes';
+  const rawSport = String(options.sport || 'all').trim().toLowerCase();
+  const sport = !rawSport || rawSport === 'all' ? 'all' : normalizeSportKey(rawSport);
+  const customTitle = options.title || '';
+  const referenceDate = options.referenceDate instanceof Date ? options.referenceDate : new Date();
+
   const dataset = normalizeDataset(raw);
-  const grid = buildCalendarGrid(dataset, { year, sport: 'all', metric: 'minutes' });
+  const grid = buildCalendarGrid(dataset, { year, sport, metric, referenceDate });
   const stats = computeStats(dataset, {
     periodStartIso: grid.periodStartIso,
     periodEndIso: grid.periodEndIso,
-    sport: 'all'
+    sport
   });
-  const topSports = getAvailableSports(dataset, grid.periodStartIso, grid.periodEndIso).slice(0, 4);
+  const topSports = sport === 'all'
+    ? getAvailableSports(dataset, grid.periodStartIso, grid.periodEndIso).slice(0, 4)
+    : [sport];
 
   const colors = PALETTES[paletteKey][theme];
   const bg = theme === 'dark' ? '#0d1117' : '#ffffff';
@@ -97,7 +99,7 @@ async function main() {
   const titleText = customTitle || (lang === 'en' ? 'Workout Consistency' : 'Consistência de Treinos');
   const periodLabel = year === 'rolling'
     ? (lang === 'en' ? 'Last 12 months' : 'Últimos 12 meses')
-    : year;
+    : String(year);
   const sessionsWord = stats.totalWorkouts === 1
     ? (lang === 'en' ? 'workout' : 'treino')
     : (lang === 'en' ? 'workouts' : 'treinos');
@@ -184,11 +186,61 @@ async function main() {
   lines.push(`  <text class="t" x="${legendRight}" y="${footerY}" text-anchor="end" font-size="10" fill="${muted}">${lang === 'en' ? 'More' : 'Mais'}</text>`);
   lines.push('</svg>');
 
-  fs.writeFileSync(outputPath, lines.join('\n') + '\n', 'utf8');
+  return {
+    svg: lines.join('\n') + '\n',
+    stats,
+    grid,
+    topSports,
+    dataset
+  };
+}
+
+export async function generateSvgFile({ source, raw, outputPath, ...options }) {
+  const data = raw !== undefined ? raw : await loadRawJson(source);
+  const result = renderWorkoutHeatmapSvg(data, options);
+  const resolvedOut = path.resolve(outputPath);
+  fs.mkdirSync(path.dirname(resolvedOut), { recursive: true });
+  fs.writeFileSync(resolvedOut, result.svg, 'utf8');
+  return result;
+}
+
+async function runCli() {
+  const args = process.argv.slice(2);
+  const positional = args.filter((a) => !a.startsWith('--'));
+  const flags = Object.fromEntries(
+    args
+      .filter((a) => a.startsWith('--'))
+      .map((a) => {
+        const [k, ...rest] = a.slice(2).split('=');
+        return [k, rest.join('=') || 'true'];
+      })
+  );
+
+  const inputSource = positional[0] || 'demo-data.json';
+  const outputPath = positional[1] || 'heatmap.svg';
+  const theme = flags.theme === 'dark' ? 'dark' : 'light';
+  const lang = flags.lang ? normalizeLang(flags.lang) : 'pt-BR';
+
+  const { stats } = await generateSvgFile({
+    source: inputSource,
+    outputPath,
+    theme,
+    palette: flags.palette || 'teal',
+    lang,
+    totals: flags.totals !== 'false',
+    year: flags.year || 'rolling',
+    metric: flags.metric || 'minutes',
+    sport: flags.sport || 'all',
+    title: flags.title || ''
+  });
+
   console.log(`Generated ${outputPath} (${stats.activeDays} active days, theme=${theme})`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isDirectExecution = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectExecution) {
+  runCli().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

@@ -7,21 +7,10 @@
  */
 
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const {
-  STRAVA_CLIENT_ID,
-  STRAVA_CLIENT_SECRET,
-  STRAVA_REFRESH_TOKEN,
-  OUTPUT_PATH = 'workouts.json',
-  LOOKBACK_DAYS = '730'
-} = process.env;
-
-if (!STRAVA_CLIENT_ID || !STRAVA_CLIENT_SECRET || !STRAVA_REFRESH_TOKEN) {
-  console.error('Missing required env vars: STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN');
-  process.exit(1);
-}
-
-function mapStravaSport(type) {
+export function mapStravaSport(type) {
   const s = String(type || '').toLowerCase();
   if (/run|trail/.test(s)) return 'run';
   if (/weight|strength|workout|crossfit/.test(s)) return 'strength';
@@ -35,19 +24,20 @@ function mapStravaSport(type) {
   return 'other';
 }
 
-async function getAccessToken() {
+async function getAccessToken({ clientId, clientSecret, refreshToken }) {
   const resp = await fetch('https://www.strava.com/oauth/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      client_id: STRAVA_CLIENT_ID,
-      client_secret: STRAVA_CLIENT_SECRET,
-      refresh_token: STRAVA_REFRESH_TOKEN,
+      client_id: clientId,
+      client_secret: clientSecret,
+      refresh_token: refreshToken,
       grant_type: 'refresh_token'
     })
   });
   if (!resp.ok) throw new Error(`Strava OAuth error: HTTP ${resp.status}`);
   const data = await resp.json();
+  if (!data?.access_token) throw new Error('Strava OAuth response missing access_token');
   return data.access_token;
 }
 
@@ -67,12 +57,7 @@ async function fetchActivities(accessToken, afterEpoch) {
   return all;
 }
 
-async function main() {
-  const lookback = Math.max(30, Number(LOOKBACK_DAYS) || 730);
-  const afterEpoch = Math.floor((Date.now() - lookback * 86400 * 1000) / 1000);
-  const token = await getAccessToken();
-  const activities = await fetchActivities(token, afterEpoch);
-
+export function aggregateStravaActivities(activities, updatedAt = new Date().toISOString().slice(0, 10)) {
   const days = {};
   for (const act of activities) {
     const localDate = String(act.start_date_local || act.start_date || '').slice(0, 10);
@@ -101,18 +86,63 @@ async function main() {
     Object.entries(days).sort(([a], [b]) => a.localeCompare(b))
   );
 
-  const payload = {
+  return {
     version: 1,
     source: 'strava-action',
-    updatedAt: new Date().toISOString().slice(0, 10),
+    updatedAt,
     days: sortedDays
   };
-
-  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log(`Wrote ${Object.keys(sortedDays).length} active days to ${OUTPUT_PATH}`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+export async function fetchStravaDataset({ clientId, clientSecret, refreshToken, lookbackDays = 730 }) {
+  if (!clientId || !clientSecret || !refreshToken) {
+    throw new Error('Missing required Strava credentials: clientId, clientSecret, refreshToken');
+  }
+  const lookback = Math.max(30, Number(lookbackDays) || 730);
+  const afterEpoch = Math.floor((Date.now() - lookback * 86400 * 1000) / 1000);
+  const token = await getAccessToken({ clientId, clientSecret, refreshToken });
+  const activities = await fetchActivities(token, afterEpoch);
+  return aggregateStravaActivities(activities);
+}
+
+export async function writeStravaDataset(options) {
+  const payload = await fetchStravaDataset(options);
+  const outputPath = options.outputPath || 'workouts.json';
+  const resolvedOut = path.resolve(outputPath);
+  fs.mkdirSync(path.dirname(resolvedOut), { recursive: true });
+  fs.writeFileSync(resolvedOut, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  return { payload, outputPath: resolvedOut };
+}
+
+async function runCli() {
+  const {
+    STRAVA_CLIENT_ID,
+    STRAVA_CLIENT_SECRET,
+    STRAVA_REFRESH_TOKEN,
+    OUTPUT_PATH = 'workouts.json',
+    LOOKBACK_DAYS = '730'
+  } = process.env;
+
+  if (!STRAVA_CLIENT_ID || !STRAVA_CLIENT_SECRET || !STRAVA_REFRESH_TOKEN) {
+    console.error('Missing required env vars: STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN');
+    process.exit(1);
+  }
+
+  const { payload } = await writeStravaDataset({
+    clientId: STRAVA_CLIENT_ID,
+    clientSecret: STRAVA_CLIENT_SECRET,
+    refreshToken: STRAVA_REFRESH_TOKEN,
+    lookbackDays: LOOKBACK_DAYS,
+    outputPath: OUTPUT_PATH
+  });
+
+  console.log(`Wrote ${Object.keys(payload.days).length} active days to ${OUTPUT_PATH}`);
+}
+
+const isDirectExecution = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectExecution) {
+  runCli().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

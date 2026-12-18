@@ -1,0 +1,19 @@
+{
+  "name": "workout-heatmap",
+  "version": "1.0.0",
+  "description": "Zero-dependency, privacy-first GitHub-style workout consistency heatmap Web Component, static SVG generator, and GitHub Action.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luthiano/workout-heatmap.git"
+  },
+  "homepage": "https://luthiano.com/workout-heatmap/"
+}

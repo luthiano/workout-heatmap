@@ -1,0 +1,78 @@
+name: CI — Test Action & SVG Generator
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests (Node 24)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Run native Node test suite
+        run: npm test
+
+      - name: Verify standalone CLI SVG generator
+        run: |
+          node adapters/svg-badge/generate-svg.mjs demo-data.json /tmp/cli-light.svg --theme=light --palette=teal --lang=en --year=2026
+          node adapters/svg-badge/generate-svg.mjs demo-data.json /tmp/cli-dark.svg --theme=dark --palette=green --lang=pt-BR --sport=run --metric=km --year=2026
+          head -n 1 /tmp/cli-light.svg | grep -q '^<svg '
+          head -n 1 /tmp/cli-dark.svg | grep -q '^<svg '
+
+  action-integration:
+    name: Integration test (uses local action)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Workout Consistency Heatmap Action (EN)
+        id: hm-en
+        uses: ./
+        with:
+          source: demo
+          output-light: /tmp/action-light.svg
+          output-dark: /tmp/action-dark.svg
+          palette: teal
+          lang: en
+          year: '2026'
+          totals: 'true'
+
+      - name: Run Workout Consistency Heatmap Action (PT-BR)
+        id: hm-pt
+        uses: ./
+        with:
+          source: demo
+          output-light: /tmp/action-pt-light.svg
+          output-dark: /tmp/action-pt-dark.svg
+          palette: green
+          lang: pt-BR
+          metric: km
+          sport: run
+          year: '2026'
+          totals: 'true'
+
+      - name: Verify generated files and action outputs
+        run: |
+          test -s /tmp/action-light.svg
+          test -s /tmp/action-dark.svg
+          test -s /tmp/action-pt-light.svg
+          test -s /tmp/action-pt-dark.svg
+          grep -q 'ACTIVE DAYS' /tmp/action-light.svg
+          grep -q 'DIAS ATIVOS' /tmp/action-pt-light.svg
+          test "${{ steps.hm-en.outputs.active-days }}" -gt 0
+          test "${{ steps.hm-pt.outputs.active-days }}" -gt 0
+          echo "Verified EN active-days=${{ steps.hm-en.outputs.active-days }}, PT active-days=${{ steps.hm-pt.outputs.active-days }}"

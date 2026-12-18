@@ -1,0 +1,95 @@
+name: 'Workout Consistency Heatmap'
+author: 'Luthiano Vasconcelos'
+description: 'Generate privacy-first GitHub-style workout consistency heatmap SVGs (light & dark) from JSON, Gist, or Strava.'
+
+branding:
+  icon: 'activity'
+  color: 'green'
+
+inputs:
+  source:
+    description: 'Local path or HTTPS URL to workouts.json (e.g., GitHub Gist raw URL). Pass "demo" to use the bundled synthetic dataset. Optional when Strava credentials are provided.'
+    required: false
+    default: ''
+  strava-client-id:
+    description: 'Optional self-hosted Strava API Client ID (used to fetch anonymized daily workout totals when provided with secret and refresh token).'
+    required: false
+    default: ''
+  strava-client-secret:
+    description: 'Optional self-hosted Strava API Client Secret.'
+    required: false
+    default: ''
+  strava-refresh-token:
+    description: 'Optional Strava OAuth Refresh Token with activity:read or activity:read_all scope.'
+    required: false
+    default: ''
+  strava-lookback-days:
+    description: 'Number of past days to fetch from Strava API (minimum 30).'
+    required: false
+    default: '730'
+  output-json:
+    description: 'Optional output path to save the anonymized workouts.json file (e.g., data/workouts.json).'
+    required: false
+    default: ''
+  output-light:
+    description: 'Output path for the light-theme SVG. Set to "none" to skip generating the light SVG.'
+    required: false
+    default: 'assets/workout-heatmap-light.svg'
+  output-dark:
+    description: 'Output path for the dark-theme SVG. Set to "none" to skip generating the dark SVG.'
+    required: false
+    default: 'assets/workout-heatmap-dark.svg'
+  palette:
+    description: 'Color palette for the heatmap grid: teal, green, orange, or blue.'
+    required: false
+    default: 'teal'
+  lang:
+    description: 'Card language: en or pt-BR.'
+    required: false
+    default: 'en'
+  metric:
+    description: 'Intensity scale metric: minutes, km, or count.'
+    required: false
+    default: 'minutes'
+  sport:
+    description: 'Filter by sport modality: all, run, strength, ride, swim, walk, hike, yoga, hiit, row, or other.'
+    required: false
+    default: 'all'
+  year:
+    description: 'Time window: "rolling" (last 12 months) or a 4-digit year (e.g., 2026).'
+    required: false
+    default: 'rolling'
+  totals:
+    description: 'Show annual summary stat cards (active days, hours, distance, longest streak): true or false.'
+    required: false
+    default: 'true'
+  title:
+    description: 'Optional custom title for the SVG card (defaults to a localized title).'
+    required: false
+    default: ''
+  summary:
+    description: 'Write a compact Markdown summary to the GitHub Actions job summary: true or false.'
+    required: false
+    default: 'true'
+
+outputs:
+  light-svg:
+    description: 'Path to the generated light-theme SVG (empty if skipped).'
+  dark-svg:
+    description: 'Path to the generated dark-theme SVG (empty if skipped).'
+  json-path:
+    description: 'Path to the saved anonymized workouts.json file (empty if not written).'
+  active-days:
+    description: 'Number of active workout days in the selected period.'
+  total-workouts:
+    description: 'Total number of workouts in the selected period.'
+  total-hours:
+    description: 'Total active hours in the selected period.'
+  total-km:
+    description: 'Total distance in kilometers in the selected period.'
+  longest-streak:
+    description: 'Longest consecutive active-day streak in the selected period.'
+
+runs:
+  using: 'node24'
+  main: 'action/index.mjs'
