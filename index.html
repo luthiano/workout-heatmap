@@ -158,6 +158,7 @@
       <nav class="footer-links">
         <a href="https://luthiano.com/free-fit-viewer/" rel="noopener">Free FIT Viewer</a>
         <a href="https://github.com/luthiano/fit2cal" target="_blank" rel="noopener">fit2cal</a>
+        <a href="#cookies" data-analytics-prefs data-i18n="footerCookies">Preferências de cookies</a>
         <a href="https://github.com/luthiano/workout-heatmap" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -206,6 +207,7 @@
         adaptStrava: '<strong>Via Strava (GitHub Action):</strong> use o template em <code>adapters/strava-github-action/</code> no seu próprio repositório com cron diário.',
         adaptSvg: '<strong>Para README do GitHub:</strong> gere um <code>heatmap.svg</code> estático com <code>adapters/svg-badge/generate-svg.mjs</code>.',
         footerNote: 'workout-heatmap · Projeto pessoal open-source (MIT) de Luthiano Vasconcelos, sem vínculo institucional com o TRE-CE.',
+        footerCookies: 'Preferências de cookies',
         themeDark: '☾ Escuro',
         themeLight: '☀ Claro'
       },
@@ -246,6 +248,7 @@
         adaptStrava: '<strong>Via Strava (GitHub Action):</strong> use the self-hosted daily cron template in <code>adapters/strava-github-action/</code>.',
         adaptSvg: '<strong>For GitHub profile README:</strong> generate a static <code>heatmap.svg</code> via <code>adapters/svg-badge/generate-svg.mjs</code>.',
         footerNote: 'workout-heatmap · Independent open-source project (MIT) by Luthiano Vasconcelos.',
+        footerCookies: 'Cookie preferences',
         themeDark: '☾ Dark',
         themeLight: '☀ Light'
       }
@@ -493,5 +496,6 @@
       widget.setAttribute('src', cfgSrc.value.trim() || './demo-data.json');
     });
   </script>
+  <script src="./analytics-consent.js" defer data-site="workout-heatmap" data-privacy-url="https://luthiano.com/sobre/#privacidade"></script>
 </body>
 </html>
